@@ -44,6 +44,10 @@ done
 if [ "$MODE" = uninstall ]; then
   for n in $NAMES; do
     if [ -d "$TARGET/$n" ]; then
+      if [ ! -f "$TARGET/$n/.ht-family-design" ]; then
+        echo "跳过 $TARGET/$n：不是本仓装的（没有 .ht-family-design 标记）"
+        continue
+      fi
       if [ "$DRY" = 1 ]; then echo "[dry-run] rm -rf $TARGET/$n"; else rm -rf "$TARGET/$n"; echo "已删除 $TARGET/$n"; fi
     fi
   done

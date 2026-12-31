@@ -64,6 +64,18 @@ class LedgerTest(unittest.TestCase):
         self.assertIn("#1 | run_start", r.stdout)
         self.assertIn("lane=L2", r.stdout)
 
+    def test_record_requires_begin(self):
+        r = run("record", "--run-dir", self.dir, "--type", "stage_result", "--verdict", "PASS")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("台账不存在", r.stderr)
+
+    def test_bad_stage_rejected(self):
+        run("begin", "--run-dir", self.dir, "--demand", "加导出")
+        r = run("record", "--run-dir", self.dir, "--type", "stage_result", "--stage", "99",
+                "--verdict", "PASS")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("--stage 只能是", r.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

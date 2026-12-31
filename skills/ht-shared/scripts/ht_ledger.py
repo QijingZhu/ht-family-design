@@ -98,6 +98,10 @@ def cmd_begin(args):
 def cmd_record(args):
     if args.verdict and args.verdict not in VERDICTS:
         raise SystemExit(f"裁决只能是 {'/'.join(sorted(VERDICTS))}，收到：{args.verdict}")
+    if args.stage is not None and args.stage not in (1, 2, 3, 4):
+        raise SystemExit(f"--stage 只能是 1/2/3/4，收到：{args.stage}")
+    if not (Path(args.run_dir) / LEDGER_NAME).exists():
+        raise SystemExit(f"台账不存在：{Path(args.run_dir) / LEDGER_NAME}（先跑 begin）")
     rec = {"type": args.type, "ts": now_iso()}
     if args.stage is not None:
         rec["stage"] = args.stage

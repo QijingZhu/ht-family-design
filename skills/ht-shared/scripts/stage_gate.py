@@ -59,7 +59,10 @@ def check(run_dir, stage):
 
     if spec.get("review"):
         review_path = run_dir / f"review-{stage}.json"
-        if review_path.exists():
+        if not review_path.exists():
+            issues.append(f"缺审查回执 review-{stage}.json（{stage} 阶段出口要有独立审查）")
+            detail["review_present"] = False
+        else:
             try:
                 review = json.loads(review_path.read_text(encoding="utf-8"))
             except json.JSONDecodeError as exc:
@@ -73,8 +76,6 @@ def check(run_dir, stage):
                     issues.append(f"review-{stage}.json 是 REJECT，但没有锚点（无效否决）")
                 detail["review_verdict"] = verdict
                 detail["review_present"] = True
-        else:
-            detail["review_present"] = False
 
     return issues, detail
 

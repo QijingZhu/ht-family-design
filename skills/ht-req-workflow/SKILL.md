@@ -62,20 +62,20 @@ python3 <skills>/ht-shared/scripts/ht_ledger.py begin \
 ### 1. 需求理解
 
 - 按 `ht-understand` 技能：读需求 + 相关代码，写 `<DIR>/01-requirement.md`（必有 `## 目标`、`## 范围`、`## 验收标准`）。
-- 机器检查：
+- 出口审查：按 `ht-review` 技能对阶段 1 做独立审查，写 `<DIR>/review-1.json`。
+- 机器检查（同时核对产物和 review-1.json 回执，缺回执即 FAIL）：
 
 ```sh
 python3 <skills>/ht-shared/scripts/stage_gate.py check --run-dir <DIR> --stage 1
 ```
 
-- 出口审查：按 `ht-review` 技能对阶段 1 做独立审查，写 `<DIR>/review-1.json`。
 - 记台账：`ht_ledger.py record --run-dir <DIR> --type stage_result --stage 1 --verdict <PASS|PASS_WITH_NOTE|REJECT|BLOCKED> --note "..."`。
 - **停一下，把需求确认摘要（目标 / 范围 / 验收标准）发给用户，等用户明确确认**，再进入阶段 2。用户不确认 → 回阶段 1 修改。
 
 ### 2. 方案设计
 
 - 按 `ht-design` 技能写 `<DIR>/02-design.md`（必有 `## 方案`、`## 改动清单`、`## 测试计划`、`## 风险`）。
-- `stage_gate.py check --stage 2` → `ht-review`（stage=2）→ 记台账。
+- `ht-review`（stage=2，写 `review-2.json`）→ `stage_gate.py check --stage 2` → 记台账。
 
 ### 3. 编码实施
 
@@ -85,7 +85,7 @@ python3 <skills>/ht-shared/scripts/stage_gate.py check --run-dir <DIR> --stage 1
 ### 4. 验证交付
 
 - 按 `ht-acceptance` 技能逐条核对验收标准，写 `<DIR>/04-acceptance.md`（必有 `## 验收项` + 独立一行 `结论：通过` 或 `结论：不通过`）。
-- `stage_gate.py check --stage 4` → `ht-review`（stage=4，两席）→ 记台账。
+- `ht-review`（stage=4，写 `review-4.json`）→ `stage_gate.py check --stage 4` → 记台账。
 
 ### 5. 收尾
 

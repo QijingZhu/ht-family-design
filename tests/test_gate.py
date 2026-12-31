@@ -28,9 +28,17 @@ class StageGateTest(unittest.TestCase):
     def test_stage1_pass(self):
         write(Path(self.dir) / "01-requirement.md",
               "# 需求说明\n\n## 目标\n加一个导出功能，方便分享。\n\n## 范围\n- 做：导出 JSON\n- 不做：导出 CSV\n\n## 验收标准\n1. 导出文件能解析\n")
+        write(Path(self.dir) / "review-1.json", json.dumps({"stage": 1, "verdict": "PASS"}))
         r = run("check", "--run-dir", self.dir, "--stage", "1")
         self.assertEqual(r.returncode, 0, r.stdout)
         self.assertIn("PASS stage 1", r.stdout)
+
+    def test_review_receipt_required(self):
+        write(Path(self.dir) / "01-requirement.md",
+              "# 需求说明\n\n## 目标\n加一个导出功能，方便分享。\n\n## 范围\n- 做：导出 JSON\n- 不做：导出 CSV\n\n## 验收标准\n1. 导出文件能解析\n")
+        r = run("check", "--run-dir", self.dir, "--stage", "1")
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("缺审查回执 review-1.json", r.stdout)
 
     def test_stage1_missing_section(self):
         write(Path(self.dir) / "01-requirement.md", "# 需求说明\n\n## 目标\n加一个导出功能，方便分享。\n\n## 范围\n- 做：导出 JSON\n")
@@ -46,6 +54,7 @@ class StageGateTest(unittest.TestCase):
     def test_stage4_conclusion_required(self):
         body = "# 验收报告\n\n## 验收项\n| # | 验收标准 | 结果 |\n|---|---|---|\n| 1 | 导出能解析 | 通过 |\n\n"
         write(Path(self.dir) / "04-acceptance.md", body)
+        write(Path(self.dir) / "review-4.json", json.dumps({"stage": 4, "verdict": "PASS"}))
         r = run("check", "--run-dir", self.dir, "--stage", "4")
         self.assertEqual(r.returncode, 1)
         self.assertIn("缺二元结论", r.stdout)

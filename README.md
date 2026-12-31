@@ -40,6 +40,7 @@
 
 > 这是**公开核心版**：把完整版里可独立运行的最小闭环抽出来——四阶段 + 独立审查 + 可复算台账 + 阶段门禁。
 > 完整版里依赖内部系统的能力（内部工单/日志/配置查询、公司内部审查矩阵等）不随本仓分发。
+> 设计文档里写到的 `replay`、阶段 4 两席盲判、租约/多会话隔离、M1–M3 等机制也不随本仓实现，范围见文档顶部「关于这份文档与配套代码」。
 
 ---
 
@@ -97,7 +98,7 @@ SKILLS=~/.claude/skills                     # 安装目录
 python3 $SKILLS/ht-shared/scripts/ht_ledger.py begin \
   --run-dir ./run-001 --demand "给待办工具加 JSON 导出" --lane L1
 
-# 2) 阶段 1 产物写完后，跑阶段门禁
+# 2) 阶段 1 产物 + 独立审查回执 review-1.json 到位后，跑阶段门禁
 python3 $SKILLS/ht-shared/scripts/stage_gate.py check --run-dir ./run-001 --stage 1
 
 # 3) 把阶段结论记进台账
@@ -111,7 +112,7 @@ python3 $SKILLS/ht-shared/scripts/ht_ledger.py verify --run-dir ./run-001
 python3 $SKILLS/ht-shared/scripts/ht_ledger.py show --run-dir ./run-001
 ```
 
-`stage_gate.py` 检查的是「事实」：这个阶段的必须产物在不在、非空、格式对不对、验收结论是不是二元的（`结论：通过` / `结论：不通过`）。它不评价内容好坏——那是审查和人的事。
+`stage_gate.py` 检查的是「事实」：这个阶段的必须产物在不在、非空、格式对不对、审查回执在不在、验收结论是不是二元的（`结论：通过` / `结论：不通过`）。它不评价内容好坏——那是审查和人的事。
 
 ### 方式 3：单独做一次出口审查
 
