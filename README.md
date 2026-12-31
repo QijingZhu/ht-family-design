@@ -1,7 +1,9 @@
-# HT 家族 · AI 研发交付工作流（公开版）
+# HT 家族 V1 · AI 研发交付工作流（公开版）
 
 > 把「AI 说做完了」变成第三方可复算的证据链。
-> 配套设计说明见 [docs/HT家族-设计公开版.md](docs/HT家族-设计公开版.md)。
+> 配套设计说明见 [docs/HT家族-设计公开版.md](docs/HT家族-设计公开版.md)：其中有 [三种运行模式（-s / -f / -x）对比](docs/HT家族-设计公开版.md#46-三种运行模式v1)、[落地机制清单（机制 → 解决什么问题）](docs/HT家族-设计公开版.md#52-落地机制清单机制--解决什么问题)、[参考的 Claude / Anthropic 官方资料](docs/HT家族-设计公开版.md#111-参考的-claude--anthropic-官方资料)。
+>
+> **这是 HT 家族 V1**。重新设计的 V2（单执行器 workflow lite，`-f` / `-x` 两种调度模式）在另一个仓库：[QijingZhu/ht-family-design-v2](https://github.com/QijingZhu/ht-family-design-v2)。
 
 ---
 
@@ -24,7 +26,7 @@
 
 | 路径 | 是什么 |
 |---|---|
-| `docs/HT家族-设计公开版.md` | 设计说明：为什么这么设计、有哪些取舍和边界 |
+| `docs/HT家族-设计公开版.md` | 设计说明：三种运行模式（§4.6）、机制清单（§5.2）、参考的 Claude 官方资料（§11.1）、取舍和边界 |
 | `skills/ht-req-workflow/` | 入口：一条需求走完四个阶段（编排） |
 | `skills/ht-understand/` | 阶段 1：需求理解 |
 | `skills/ht-design/` | 阶段 2：方案设计 |
